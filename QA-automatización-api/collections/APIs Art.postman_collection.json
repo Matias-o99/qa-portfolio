@@ -1,0 +1,122 @@
+{
+  "info": {
+    "_postman_id": "3f8ce08b-ff50-436a-9b8f-e69dc35b7fd5",
+    "name": "APIs Art",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51495624",
+    "_collection_link": "https://go.postman.co/collection/51495624-3f8ce08b-ff50-436a-9b8f-e69dc35b7fd5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "API art",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(600);",
+              "});",
+              "pm.test(\"Respuesta incluye titulo\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"title\");",
+              "});",
+              "pm.test(\"Respuesta incluye thumbnail\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"thumbnail\");",
+              "});",
+              "pm.test(\"Respuesta incluye alt_text\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"alt_text\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.artic.edu/api/v1/artworks/search?q=cats",
+          "protocol": "https",
+          "host": [
+            "api",
+            "artic",
+            "edu"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "artworks",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "cats"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Colors",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(1200);\r",
+              "});\r",
+              "pm.test(\"Respuesta incluye title\", function () {\r",
+              "    pm.expect(pm.response.text()).to.include(\"title\");\r",
+              "});\r",
+              "pm.test(\"Respuesta incluye userName\", function () {\r",
+              "    pm.expect(pm.response.text()).to.include(\"userName\");\r",
+              "});\r",
+              "pm.test(\"Respuesta incluye numVotes\", function () {\r",
+              "    pm.expect(pm.response.text()).to.include(\"numVotes\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://www.colourlovers.com/api/colors/new?format=json",
+          "protocol": "https",
+          "host": [
+            "www",
+            "colourlovers",
+            "com"
+          ],
+          "path": [
+            "api",
+            "colors",
+            "new"
+          ],
+          "query": [
+            {
+              "key": "format",
+              "value": "json"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
